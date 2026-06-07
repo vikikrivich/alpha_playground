@@ -178,12 +178,12 @@ def create_padded_buckets(frame_of_sequences: pd.DataFrame, bucket_info: Dict[in
     frame_of_sequences.drop(columns=["bucket_idx"], inplace=True)
 
     dict_result = {
-        "id": np.array(ids, dtype=np.object),
-        "padded_sequences": np.array(padded_seq, dtype=np.object),
-        "masked_sequences": np.array(masks_seq),
-        "lenght_sequences": np.array(lenght_seq),
-        "id_segments":  np.array(id_seg),
-        "target": np.array(targets, dtype=np.object) if targets else []
+        "id": np.array(ids, dtype=object),
+        "padded_sequences": np.array(padded_seq, dtype=object),
+        "masked_sequences": np.array(masks_seq, dtype=object),
+        "lenght_sequences": np.array(lenght_seq, dtype=object),
+        "id_segments": np.array(id_seg, dtype=object),
+        "target": np.array(targets, dtype=object) if targets else []
     }
 
     if save_to_file_path:
